@@ -115,7 +115,8 @@ export function SayIt() {
             {
               frame: FLIP_FRAMES,
               duration: 1.25,
-              ease: "none",
+              // Slows into the last turn, so the ₦ is showing before it lands.
+              ease: "sine.out",
               onUpdate: () => {
                 if (sheet) {
                   sheet.style.transform = frameTransform(
@@ -126,7 +127,7 @@ export function SayIt() {
             },
             "<",
           )
-          .to("[data-flyer]", { scale: 0, duration: 0.25, ease: "power2.in" }, ">0.25")
+          .to("[data-flyer]", { scale: 0, duration: 0.25, ease: "power2.in" }, ">0.45")
           .fromTo(
             "[data-receiver]",
             { scaleX: 1.12, scaleY: 0.86 },
