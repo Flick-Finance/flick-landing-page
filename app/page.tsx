@@ -1,3 +1,4 @@
+import { ScrollMotion } from "@/components/ScrollMotion";
 import { Closing } from "@/components/sections/Closing";
 import { Defi } from "@/components/sections/Defi";
 import { Hero } from "@/components/sections/Hero";
@@ -11,7 +12,7 @@ import { TelegramChat } from "@/components/sections/TelegramChat";
 
 export default function LandingPage() {
   return (
-    <div id="top" className="overflow-x-clip">
+    <ScrollMotion>
       <main>
         <Hero />
         <Problem />
@@ -24,6 +25,6 @@ export default function LandingPage() {
         <Closing />
       </main>
       <SiteFooter />
-    </div>
+    </ScrollMotion>
   );
 }

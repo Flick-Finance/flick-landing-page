@@ -22,8 +22,8 @@ export function Defi() {
       />
 
       <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,4fr)] items-end gap-[clamp(28px,6vw,100px)] px-[5vw] pt-[clamp(64px,8vw,130px)] pb-[clamp(44px,5vw,80px)] wide:pt-[clamp(56px,5vw,84px)] wide:pb-10 max-wide:grid-cols-1">
-        <h2 className="loud text-sit leading-[.88]">Don’t let it sit.</h2>
-        <p className="text-[21px] wide:text-lg">
+        <h2 data-reveal className="loud text-sit leading-[.88]">Don’t let it sit.</h2>
+        <p data-reveal className="text-[21px] wide:text-lg">
           Paying people is only the start. After launch, the crypto you are not
           spending can move and work, in the same chat.
         </p>
@@ -31,6 +31,7 @@ export function Defi() {
 
       {/* Focusable so the sideways scroll works from the keyboard. */}
       <div
+        data-reveal-group
         tabIndex={0}
         role="group"
         aria-label="Coming soon: Bridge, Lend and Pool"

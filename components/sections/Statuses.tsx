@@ -12,10 +12,10 @@ const TONE: Record<Status["tone"], { row: string; word: string }> = {
 export function Statuses() {
   return (
     <section className="bg-ink pt-[clamp(72px,9vw,140px)] wide:pt-[clamp(56px,5vw,84px)] text-bone">
-      <h2 className="px-[5vw] pb-9 text-[26px] font-bold tracking-[-0.02em]">
+      <h2 data-reveal className="px-[5vw] pb-9 text-[26px] font-bold tracking-[-0.02em]">
         You will never have to ask “has it entered?”
       </h2>
-      <ul>
+      <ul data-reveal-group>
         {statuses.map(({ word, body, tone }) => (
           <li
             key={word}

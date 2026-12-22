@@ -87,11 +87,12 @@
     height: 0.11em;
     border-radius: 0.06em;
     background: var(--color-bone);
-    transform: rotate(-1.6deg);
+    transform: rotate(-1.6deg) scaleX(var(--strike, 1));
+    transform-origin: left;
   }
 
   &:nth-of-type(even)::after {
-    transform: rotate(1.2deg);
+    transform: rotate(1.2deg) scaleX(var(--strike, 1));
   }
 }
 
@@ -100,6 +101,21 @@
   & :focus-visible,
   &:focus-visible {
     outline-color: var(--color-ink);
+  }
+}
+
+/* The hero waits, hidden, for GSAP to bring it in. If the script never arrives
+   it shows itself after 4s; without scripting or motion it is never hidden. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-enter] {
+    visibility: hidden;
+    animation: enter-fallback 1ms 4s forwards;
+  }
+}
+
+@keyframes enter-fallback {
+  to {
+    visibility: visible;
   }
 }
 
