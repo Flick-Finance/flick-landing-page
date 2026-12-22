@@ -3,18 +3,18 @@ import receipt from "@/public/landing/receipt.webp";
 
 export function Receipt() {
   return (
-    <section className="relative bg-pink">
+    <section className="bg-pink wide:grid wide:grid-cols-2 wide:items-center">
       <Image
         src={receipt}
         alt="A long paper receipt. She gets 24,500 naira, our fee is 100 naira, you pay 24,600 naira, which is 16.40 USDC."
-        sizes="(max-width: 980px) 980px, 100vw"
-        className="h-[clamp(620px,68vw,1120px)] w-full object-cover object-[22%_50%] max-wide:h-[640px]"
+        sizes="(max-width: 980px) 980px, 50vw"
+        className="h-[640px] w-full object-cover object-[22%_50%] wide:h-[clamp(400px,38.2vw,680px)]"
       />
-      <div className="absolute top-[clamp(0px,8vw,130px)] right-[5vw] w-[40vw] p-5 max-wide:static max-wide:w-auto max-wide:pt-9 max-wide:pb-16">
+      <div className="px-5 pt-9 pb-16 wide:px-[5vw] wide:py-10">
         <h2 className="loud text-receipt leading-[.9] max-wide:text-[64px] max-wide:leading-[.92]">
           Every naira, before you flick.
         </h2>
-        <p className="mt-7 max-w-[430px] text-[22px] font-[550] max-wide:mt-5 max-wide:max-w-none max-wide:text-[19px]">
+        <p className="mt-5 font-[550] wide:max-w-[430px] wide:text-lg">
           The rate, our fee and the total, on one receipt. If the rate changes
           before you approve, we ask you again.
         </p>

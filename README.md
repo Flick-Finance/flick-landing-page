@@ -54,6 +54,7 @@ The page implements the "Desktop" and "Phone" artboards of the
 
 - Pink is never a text colour on light grounds, and text on pink is ink.
 - Green and orange always come with a word (Landed, Did not go).
+- From 981px up, type and photos run at about half the size on the canvas.
 - The layout goes to one column at 980px. The Bridge, Lend and Pool panels
   swipe sideways from 700px down.
 

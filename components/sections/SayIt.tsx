@@ -17,7 +17,7 @@ export function SayIt() {
   const trader = traders[traderIndex];
 
   return (
-    <section className="focus-ink bg-bone px-[5vw] py-[clamp(72px,8vw,130px)]">
+    <section className="focus-ink bg-bone px-[5vw] py-[clamp(72px,8vw,130px)] wide:py-[clamp(56px,5vw,84px)]">
       <h2 className="loud text-say leading-[1.1]">
         Send{" "}
         <button
@@ -42,7 +42,7 @@ export function SayIt() {
 
       <div
         aria-live="polite"
-        className="mt-[clamp(44px,6vw,88px)] grid grid-cols-3 gap-7 border-t-3 border-ink pt-7 text-[clamp(22px,2vw,30px)] leading-[1.3] font-semibold max-wide:grid-cols-1"
+        className="mt-11 grid grid-cols-3 gap-7 border-t-3 border-ink pt-7 text-[22px] wide:text-xl leading-[1.3] font-semibold max-wide:grid-cols-1"
       >
         <p>They get {naira(amount)} in naira.</p>
         <p>Our fee is {naira(EXAMPLE_FEE)}.</p>

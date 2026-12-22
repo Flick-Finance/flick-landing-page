@@ -113,11 +113,11 @@ export function CoinFlick() {
           type="button"
           onClick={play}
           aria-label="Flick it. Press to flick the coin again."
-          className="loud absolute top-[clamp(104px,8.4vw,150px)] left-[4.4vw] text-hero"
+          className="loud absolute top-[clamp(104px,8.4vw,150px)] wide:top-[clamp(92px,7vw,130px)] left-[4.4vw] text-hero"
         >
           Flick it.
         </button>
-        <span className="loud absolute bottom-[4.6vw] left-[4.4vw] text-hero text-pink max-wide:bottom-[232px] max-phone:bottom-[284px]">
+        <span className="loud absolute bottom-[3vw] left-[4.4vw] text-hero text-pink max-wide:bottom-[232px] max-phone:bottom-[284px]">
           It lands.
         </span>
       </h1>
