@@ -5,26 +5,14 @@ import { CoinFlick } from "./CoinFlick";
 
 export function Hero() {
   return (
-    <section className="relative h-[clamp(500px,40vw,720px)] overflow-hidden bg-ink text-bone max-wide:h-[820px]">
-      <CoinFlick>
-        <div
-          data-card
-          data-enter
-          className="focus-ink absolute right-0 bottom-0 flex w-[300px] flex-col gap-5 bg-pink p-7 text-ink max-wide:left-0 max-wide:w-auto wide:gap-4 wide:p-6"
-        >
-          <div>
-            <p className="text-[34px] wide:text-[26px] leading-[1.02] font-[850] tracking-[-0.035em]">
-              Spend crypto like naira.
-            </p>
-            <p className="mt-3 text-lg wide:mt-2 wide:text-base leading-[1.35] font-[550]">
-              {WAITLIST_OPEN
-                ? "No P2P. No cashing out first. Coming soon on Telegram."
-                : "No P2P. No cashing out first. Just a Telegram chat."}
-            </p>
-          </div>
-          {WAITLIST_OPEN ? <WaitlistForm /> : <TelegramButton />}
-        </div>
-      </CoinFlick>
-    </section>
+    <CoinFlick>
+      <p className="mb-4 text-[clamp(20px,5.4vw,24px)] leading-[1.15] font-[800] tracking-[-0.03em]">
+        Spend crypto like naira.
+        <span className="block text-bone/75">
+          {WAITLIST_OPEN ? "Coming soon on Telegram." : "Right from Telegram."}
+        </span>
+      </p>
+      {WAITLIST_OPEN ? <WaitlistForm /> : <TelegramButton tone="pink" />}
+    </CoinFlick>
   );
 }

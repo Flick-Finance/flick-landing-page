@@ -67,8 +67,11 @@ The page implements the "Desktop" and "Phone" artboards of the
 
 All motion is [GSAP](https://gsap.com), set up once in `lib/gsap.ts`.
 
-- `CoinFlick` flips the hero coin. The coin is one cut-out picture on both faces
-  of a stack of flat layers in CSS 3D, so it has an edge mid-spin.
+- `CoinFlick` is the hero. The coin is one cut-out picture on both faces of a
+  stack of flat layers in CSS 3D, so it has an edge mid-spin. It leans toward
+  the pointer, and scrolling grows it until its pink fills the screen. The
+  scroll length lives in `.hero-track` in `app/globals.css`.
+- `SayIt` loops a payment: a coin leaves the stack as $ and lands as ₦.
 - `NavBar` hides on the way down, returns on the way up and marks the section
   on screen. On phones its menu opens as a circle.
 - `Object3D` shows a turning 3D object: a sheet of 16 views (`3d-*.webp`,

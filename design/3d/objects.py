@@ -113,6 +113,52 @@ def pin():
     P+= [(-.36,-.66),(-.2,-1.0),(-.12,-1.12),(0,-1.17),(.12,-1.12),(.2,-1.0),(.36,-.66)]
     shape([P],.42,.14,'orange'); g=group((0,-.36,cz)); shape([arc(0,0,.56,0,357,90)],.1,.04,'bone',parent=g); fmark(.0021,(.0,-.12,0),g,'ink','pink')
     lathe([(0,-1.42),(.62,-1.42),(.66,-1.38),(.66,-1.34),(.62,-1.3),(0,-1.3)],'ink')
+def torus(R,r,mat,loc,rot=(0,0,0),parent=None):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R,minor_radius=r,major_segments=96,minor_segments=24); t=bpy.context.object
+    for p in t.data.polygons:p.use_smooth=True
+    return add(t,mat,loc,rot,parent)
+def pot():
+    import random; random.seed(4)
+    g=group((0,0,-.1),(D(16),0,0))
+    lathe([(0,-.95),(.75,-.95),(.95,-.88),(1.06,-.7),(1.12,-.2),(1.12,.32),(1.18,.36),(1.2,.42),(1.18,.48),(1.1,.5),(1.03,.47),(1.0,.4),(1.0,.2),(0,.2)],'indigo',parent=g)
+    for s in (-1,1): torus(.24,.075,'indigo',(1.2*s,0,.18),(0,0,0),g)
+    lathe([(0,.86),(.3,.83),(.6,.72),(.85,.55),(1.0,.36)],'orange',parent=g)
+    for i in range(150):
+        a=random.random()*6.283; r=.93*random.random()**.5; z=.86-.46*(r/.95)**2.2
+        b=ball(.055,'orange',(r*math.cos(a),r*math.sin(a),z),g); b.scale=(1.9,.9,.9); b.rotation_euler=(random.random(),random.random(),random.random()*6)
+    for a,r,c in ((.3,.45,'green'),(1.7,.6,'pink'),(2.9,.35,'green'),(4.0,.55,'pink'),(5.0,.4,'green'),(5.6,.7,'pink'),(4.5,.72,'green')):
+        ball(.1,c,(r*math.cos(a),r*math.sin(a),.9-.46*(r/.95)**2.2),g)
+    h=group((.35,.1,.95),(0,D(28),0)); h.parent=g; lathe([(0,-.3),(.075,-.3),(.06,.62),(.1,.72),(.07,.82),(0,.84)],'bone',parent=h,seg=32)
+def phone():
+    g=group((0,0,0),(D(-6),D(12),0)); shape([rrect(1.36,2.6,.24)],.16,.07,'ink',parent=g); shape([rrect(1.2,2.44,.17)],.02,.008,'pink',(0,-.155,0),parent=g)
+    shape([rrect(.4,.1,.05)],.012,.004,'ink',(0,-.175,1.05),parent=g)
+    shape([rrect(.96,.62,.12)],.05,.02,'bone',(0,-.19,.46),parent=g); text('₦',.62,.015,'ink',(0,-.24,.46),g)
+    for i,(c,w) in enumerate((('ink',.96),('ink',.7))): shape([rrect(w,.16,.08)],.03,.012,c,(-(.96-w)/2,-.18,-.06-.26*i),parent=g)
+    shape([rrect(.96,.32,.16)],.05,.02,'green',(0,-.19,-.86),parent=g)
+def basket():
+    g=group((0,0,-.12),(D(16),0,0))
+    lathe([(0,-.8),(.7,-.8),(.8,-.72),(1.12,.2),(1.04,.22),(.95,0),(0,0)],'bone',parent=g)
+    for k in range(6): z=-.68+.17*k; torus(.83+.32*(z+.72)/.92,.075,('orange','bone')[k%2],(0,0,z),(0,0,0),g)
+    torus(1.14,.1,'orange',(0,0,.24),(0,0,0),g)
+    P=[(0,0,.72)]+[(.52*math.cos(k*1.047),.52*math.sin(k*1.047),.44) for k in range(6)]+[(.86*math.cos(k*.698+.3),.86*math.sin(k*.698+.3),.2) for k in range(9)]
+    for i,(x,y,z) in enumerate(P):
+        b=ball(.33,'pink',(x,y,z),g); b.scale=(1,1,.86)
+        for q in range(5): a=q*1.257; l=ball(.085,'green',(x+.09*math.cos(a),y-.03+.09*math.sin(a),z+.275),g); l.scale=(1.1,1.1,.3)
+def bag():
+    g=group((0,0,-.25)); m=bpy.data.meshes.new('b'); w,d,h,t=.92,.42,1.0,1.02
+    m.from_pydata([(-w,-d,-h),(w,-d,-h),(w,d,-h),(-w,d,-h),(-w*t,-d*t,h),(w*t,-d*t,h),(w*t,d*t,h),(-w*t,d*t,h)],[],[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(3,2,1,0)])
+    o=add(bpy.data.objects.new('b',m),'pink',parent=g); s=o.modifiers.new('s','SOLIDIFY'); s.thickness=.06; b=o.modifiers.new('b','BEVEL'); b.width=.05; b.segments=5
+    for y,mt in ((-.42,'ink'),(.4,'ink')):
+        c=bpy.data.curves.new('h','CURVE'); c.dimensions='3D'; c.bevel_depth=.05; c.bevel_resolution=8; sp=c.splines.new('POLY'); L=[(.4*math.cos(D(a)),y,1.0+.62*math.sin(D(a))) for a in range(0,181,5)]; L=[(.4,y,.72)]+L+[(-.4,y,.72)]; sp.points.add(len(L)-1)
+        for p,q in zip(sp.points,L): p.co=(*q,1)
+        add(bpy.data.objects.new('h',c),mt,parent=g)
+    fmark(.0036,(0,-.5,-.12),g,'ink','bone')
+def flip():
+    g=group(); shape([arc(0,0,1.35,0,358,140)],.24,.05,'pink',(0,-.06,0),parent=g); shape([arc(0,0,1.35,0,358,140)],.24,.05,'green',(0,.1,0),parent=g)
+    for y,m in ((-.23,'pink'),(.27,'green')): shape([arc(0,0,1.35,0,358,140),arc(0,0,1.13,0,358,140)],.05,.02,m,(0,y,0),parent=g)
+    text('$',2.1,.05,'ink',(0,-.27,0),g); b=group((0,.31,0),(D(180),0,0)); b.parent=g; text('₦',2.1,.05,'ink',(0,0,0),b)
+def flat():
+    g=group((0,0,0),(D(-58),0,0)); shape([arc(0,0,1.45,0,358,140)],.36,.06,'pink',parent=g); shape([arc(0,0,1.45,0,358,140),arc(0,0,1.22,0,358,140)],.05,.02,'pink',(0,-.24,0),parent=g); text('$',2.1,.05,'ink',(0,-.26,0),g)
 def scene():
     s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=samples; s.cycles.use_denoising=True; s.cycles.max_bounces=8; s.cycles.transparent_max_bounces=8
     s.render.resolution_x=s.render.resolution_y=size; s.render.film_transparent=True; s.cycles.film_transparent_glass=True; s.view_settings.view_transform='Standard'
@@ -126,4 +172,4 @@ for n in names:
     reset(); globals()[n](); s=scene()
     for f in range(frames):
         t=0 if frames==1 else f/(frames-1)*2-1
-        ROOT.rotation_euler=(D(4*t),0,D(-14 if frames==1 else 40*t)); s.render.filepath=f'{out}/{n}-{f:02d}.png'; bpy.ops.render.render(write_still=True)
+        ROOT.rotation_euler=(D(360*f/frames),0,0) if n=='flip' else (0,0,0) if n=='flat' else (D(4*t),0,D(-14 if frames==1 else 40*t)); s.render.filepath=f'{out}/{n}-{f:02d}.png'; bpy.ops.render.render(write_still=True)

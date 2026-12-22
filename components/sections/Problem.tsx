@@ -6,7 +6,7 @@ import { Object3D } from "../ui/Object3D";
 /** What Flicks does away with: three objects, each stamped out. */
 export function Problem() {
   return (
-    <section className="bg-pink px-[5vw] py-[clamp(72px,9vw,140px)] wide:py-[clamp(56px,5vw,84px)]">
+    <section className="after-hero relative bg-pink px-[5vw] py-[clamp(72px,9vw,140px)] wide:py-[clamp(56px,5vw,84px)]">
       <div className="mb-[clamp(32px,3.4vw,56px)] grid items-end gap-x-[6vw] gap-y-6 wide:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
         <h2 data-letters className="loud text-sit">
           Now you flick it.

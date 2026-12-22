@@ -1,10 +1,14 @@
 import type { StaticImageData } from "next/image";
+import bag from "@/public/landing/3d-bag.webp";
+import basket from "@/public/landing/3d-basket.webp";
 import bell from "@/public/landing/3d-bell.webp";
 import cash from "@/public/landing/3d-cash.webp";
 import hourglass from "@/public/landing/3d-hourglass.webp";
 import landed from "@/public/landing/3d-landed.webp";
+import phone from "@/public/landing/3d-phone.webp";
 import pin from "@/public/landing/3d-pin.webp";
 import plane from "@/public/landing/3d-plane.webp";
+import pot from "@/public/landing/3d-pot.webp";
 import swap from "@/public/landing/3d-swap.webp";
 import bridge from "@/public/landing/bridge.webp";
 import lend from "@/public/landing/lend.webp";
@@ -52,7 +56,13 @@ export const pains: { title: string; body: string; sheet: StaticImageData }[] = 
 
 /* ── Say it ────────────────────────────────────────────────────────────── */
 
-export const traders = ["Iya Basira", "Chidi Phones", "Mama Tolu", "Adaeze"];
+/** Each with what they sell. */
+export const traders: { name: string; sheet: StaticImageData }[] = [
+  { name: "Iya Basira", sheet: pot },
+  { name: "Chidi Phones", sheet: phone },
+  { name: "Mama Tolu", sheet: basket },
+  { name: "Adaeze", sheet: bag },
+];
 
 /** Naira. */
 export const amounts = [4_500, 24_500, 60_000];
