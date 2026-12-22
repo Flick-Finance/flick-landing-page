@@ -39,7 +39,7 @@ lib/
 public/landing/      Photos
 ```
 
-Only `CoinFlick`, `SayIt` and `ScrollMotion` are Client Components.
+Only `CoinFlick`, `SayIt`, `ScrollMotion` and `WaitlistForm` are Client Components.
 
 ## Before launch
 
@@ -74,3 +74,13 @@ All motion is [GSAP](https://gsap.com), set up once in `lib/gsap.ts`.
 
 Visitors who ask for reduced motion get the finished page, standing still. The
 coin still flips if they press the headline.
+
+## Waitlist
+
+Until `TELEGRAM_URL` is set, visitors can leave an email. `app/actions.ts` checks
+it and `lib/waitlist.ts` saves it in Upstash Redis, in a sorted set called
+`waitlist` scored by join time.
+
+To turn it on, add **Upstash for Redis** to the Vercel project from the
+Marketplace, then redeploy. That sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+Without them the page says "Coming soon on Telegram" and shows no form.

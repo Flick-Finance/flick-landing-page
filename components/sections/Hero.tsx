@@ -1,5 +1,7 @@
+import { WAITLIST_OPEN } from "@/lib/waitlist";
 import { Logo } from "../ui/Logo";
 import { TelegramButton } from "../ui/TelegramButton";
+import { WaitlistForm } from "../ui/WaitlistForm";
 import { CoinFlick } from "./CoinFlick";
 
 export function Hero() {
@@ -16,10 +18,12 @@ export function Hero() {
               Spend crypto like naira.
             </p>
             <p className="mt-3 text-lg wide:mt-2 wide:text-base leading-[1.35] font-[550]">
-              No P2P. No cashing out first. Just a Telegram chat.
+              {WAITLIST_OPEN
+                ? "No P2P. No cashing out first. Coming soon on Telegram."
+                : "No P2P. No cashing out first. Just a Telegram chat."}
             </p>
           </div>
-          <TelegramButton />
+          {WAITLIST_OPEN ? <WaitlistForm /> : <TelegramButton />}
         </div>
       </CoinFlick>
 
