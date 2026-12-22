@@ -1,4 +1,11 @@
 import type { StaticImageData } from "next/image";
+import bell from "@/public/landing/3d-bell.webp";
+import cash from "@/public/landing/3d-cash.webp";
+import hourglass from "@/public/landing/3d-hourglass.webp";
+import landed from "@/public/landing/3d-landed.webp";
+import pin from "@/public/landing/3d-pin.webp";
+import plane from "@/public/landing/3d-plane.webp";
+import swap from "@/public/landing/3d-swap.webp";
 import bridge from "@/public/landing/bridge.webp";
 import lend from "@/public/landing/lend.webp";
 import pool from "@/public/landing/pool.webp";
@@ -13,6 +20,35 @@ import pool from "@/public/landing/pool.webp";
  * is null the buttons read "Coming soon on Telegram" and are not links.
  */
 export const TELEGRAM_URL: string | null = null;
+
+/* ── Navigation ────────────────────────────────────────────────────────── */
+
+export const navLinks = [
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Tracking", href: "#tracking" },
+  { label: "DeFi", href: "#defi" },
+  { label: "Questions", href: "#questions" },
+];
+
+/* ── What you used to do ───────────────────────────────────────────────── */
+
+export const pains: { title: string; body: string; sheet: StaticImageData }[] = [
+  {
+    title: "No P2P",
+    body: "No selling to a stranger before you can spend.",
+    sheet: swap,
+  },
+  {
+    title: "No waiting for alert",
+    body: "No refreshing your bank app to see if it has entered.",
+    sheet: bell,
+  },
+  {
+    title: "No cashing out",
+    body: "No moving naira around before you go and pay.",
+    sheet: cash,
+  },
+];
 
 /* ── Say it ────────────────────────────────────────────────────────────── */
 
@@ -31,6 +67,7 @@ export type Status = {
   word: string;
   body: string;
   tone: "bone" | "pink" | "positive" | "attention";
+  sheet: StaticImageData;
 };
 
 export const statuses: Status[] = [
@@ -38,21 +75,25 @@ export const statuses: Status[] = [
     word: "Waiting",
     body: "Nothing moves until you say yes with your face or fingerprint.",
     tone: "bone",
+    sheet: hourglass,
   },
   {
     word: "Flying",
     body: "It is on its way. Close the chat, we will message you.",
     tone: "pink",
+    sheet: plane,
   },
   {
     word: "Landed",
     body: "They have the naira. You have a receipt to forward.",
     tone: "positive",
+    sheet: landed,
   },
   {
     word: "Did not go",
     body: "We tell you where your money is before anything else.",
     tone: "attention",
+    sheet: pin,
   },
 ];
 

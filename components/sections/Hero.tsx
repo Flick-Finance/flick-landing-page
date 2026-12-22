@@ -1,5 +1,4 @@
 import { WAITLIST_OPEN } from "@/lib/waitlist";
-import { Logo } from "../ui/Logo";
 import { TelegramButton } from "../ui/TelegramButton";
 import { WaitlistForm } from "../ui/WaitlistForm";
 import { CoinFlick } from "./CoinFlick";
@@ -26,12 +25,6 @@ export function Hero() {
           {WAITLIST_OPEN ? <WaitlistForm /> : <TelegramButton />}
         </div>
       </CoinFlick>
-
-      <header className="absolute inset-x-0 top-0 z-2 flex px-[5vw] py-7">
-        <a href="#top" aria-label="Flicks home">
-          <Logo className="w-[150px] wide:w-[120px]" />
-        </a>
-      </header>
     </section>
   );
 }

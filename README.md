@@ -30,6 +30,7 @@ app/
   layout.tsx         Root layout: font, metadata, viewport
   page.tsx           Composes the sections in order
 components/
+  NavBar.tsx         The bar and the phone menu
   ScrollMotion.tsx   Everything that moves on scroll
   sections/          One component per band of the page
   ui/                Logo and the Telegram button
@@ -39,7 +40,8 @@ lib/
 public/landing/      Photos
 ```
 
-Only `CoinFlick`, `SayIt`, `ScrollMotion` and `WaitlistForm` are Client Components.
+Only `NavBar`, `CoinFlick`, `SayIt`, `ScrollMotion` and `WaitlistForm` are Client
+Components.
 
 ## Before launch
 
@@ -67,6 +69,10 @@ All motion is [GSAP](https://gsap.com), set up once in `lib/gsap.ts`.
 
 - `CoinFlick` flips the hero coin. The coin is one cut-out picture on both faces
   of a stack of flat layers in CSS 3D, so it has an edge mid-spin.
+- `NavBar` hides on the way down, returns on the way up and marks the section
+  on screen. On phones its menu opens as a circle.
+- `Object3D` shows a turning 3D object: a sheet of 16 views (`3d-*.webp`,
+  rendered in Blender) that `ScrollMotion` steps through as you scroll.
 - `ScrollMotion` handles everything on scroll. Sections opt in with attributes
   such as `data-reveal`; the list is at the top of that file.
 - `data-enter` hides the hero until GSAP starts. It shows itself after 4s if the

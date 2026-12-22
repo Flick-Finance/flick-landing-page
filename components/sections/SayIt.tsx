@@ -51,7 +51,7 @@ export function SayIt() {
   const trader = traders[traderIndex];
 
   return (
-    <section className="focus-ink bg-bone px-[5vw] py-[clamp(72px,8vw,130px)] wide:py-[clamp(56px,5vw,84px)]">
+    <section id="how-it-works" className="focus-ink bg-bone px-[5vw] py-[clamp(72px,8vw,130px)] wide:py-[clamp(56px,5vw,84px)]">
       <h2 data-reveal className="loud text-say leading-[1.1]">
         Send{" "}
         <button

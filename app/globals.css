@@ -33,7 +33,6 @@
   --text-say: clamp(64px, 13.2vw, 220px);
   --text-sit: clamp(66px, 12.4vw, 206px);
   --text-face: clamp(62px, 10.6vw, 176px);
-  --text-struck: clamp(41px, 10.4vw, 172px);
   --text-status: clamp(58px, 10.6vw, 168px);
   --text-receipt: clamp(54px, 8.3vw, 140px);
   --text-chat: clamp(54px, 7vw, 116px);
@@ -55,7 +54,6 @@
     --text-say: clamp(64px, 6.6vw, 110px);
     --text-sit: clamp(60px, 6.2vw, 103px);
     --text-face: clamp(56px, 5.3vw, 88px);
-    --text-struck: clamp(50px, 5.2vw, 86px);
     --text-status: clamp(48px, 5.3vw, 84px);
     --text-receipt: clamp(48px, 4.6vw, 76px);
     --text-chat: clamp(44px, 4.2vw, 70px);
@@ -70,30 +68,6 @@
   letter-spacing: -0.05em;
   word-spacing: 0.07em;
   line-height: 0.84;
-}
-
-/* A hand-drawn strike in bone, alternating its tilt line by line. */
-@utility struck {
-  position: relative;
-  display: inline-block;
-  text-decoration: none;
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0.5em;
-    right: -0.1em;
-    left: -0.08em;
-    height: 0.11em;
-    border-radius: 0.06em;
-    background: var(--color-bone);
-    transform: rotate(-1.6deg) scaleX(var(--strike, 1));
-    transform-origin: left;
-  }
-
-  &:nth-of-type(even)::after {
-    transform: rotate(1.2deg) scaleX(var(--strike, 1));
-  }
 }
 
 /* Focus ring for pink and bone grounds, where the pink ring would vanish. */
@@ -120,6 +94,11 @@
 }
 
 @layer base {
+  /* Holds the page still behind the open menu. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     background: var(--color-ink);
     color: var(--color-ink);
