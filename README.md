@@ -45,7 +45,8 @@ Only `CoinFlick`, `SayIt` and `ScrollMotion` are Client Components.
 
 Search for `TODO before launch` in `lib/content.ts`:
 
-- `TELEGRAM_URL` is a bare `https://t.me/`. Point it at the bot.
+- `TELEGRAM_URL` is `null`, so the buttons say "Coming soon on Telegram". Set it
+  to the bot's link and they become "Open in Telegram" links.
 - The Terms, Privacy and Contact links go nowhere.
 - Two answers need facts: the payout partner's name and the launch fee.
 
