@@ -30,14 +30,16 @@ app/
   layout.tsx         Root layout: font, metadata, viewport
   page.tsx           Composes the sections in order
 components/
+  ScrollMotion.tsx   Everything that moves on scroll
   sections/          One component per band of the page
   ui/                Logo and the Telegram button
 lib/
   content.ts         Lists, example numbers and links
-public/landing/      Photos and the coin animation's frames
+  gsap.ts            GSAP and its plugins, registered once
+public/landing/      Photos
 ```
 
-Only `CoinFlick` and `SayIt` are Client Components.
+Only `CoinFlick`, `SayIt` and `ScrollMotion` are Client Components.
 
 ## Before launch
 
@@ -54,11 +56,20 @@ The page implements the "Desktop" and "Phone" artboards of the
 
 - Pink is never a text colour on light grounds, and text on pink is ink.
 - Green and orange always come with a word (Landed, Did not go).
+- From 981px up, type and photos run at about half the size on the canvas.
 - The layout goes to one column at 980px. The Bridge, Lend and Pool panels
   swipe sideways from 700px down.
 
-## The coin
+## Motion
 
-`CoinFlick` draws 26 frames from three sprite sheets (3.4 MB) onto a canvas over
-a still photo. The photo shows until the sheets load. Visitors who ask for
-reduced motion or reduced data never download them.
+All motion is [GSAP](https://gsap.com), set up once in `lib/gsap.ts`.
+
+- `CoinFlick` flips the hero coin. The coin is one cut-out picture on both faces
+  of a stack of flat layers in CSS 3D, so it has an edge mid-spin.
+- `ScrollMotion` handles everything on scroll. Sections opt in with attributes
+  such as `data-reveal`; the list is at the top of that file.
+- `data-enter` hides the hero until GSAP starts. It shows itself after 4s if the
+  script never loads.
+
+Visitors who ask for reduced motion get the finished page, standing still. The
+coin still flips if they press the headline.

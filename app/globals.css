@@ -46,6 +46,24 @@
   --breakpoint-phone: 601px;
 }
 
+/* From 981px up, headlines run at half the size the canvas draws them: at full
+   size they grow with the window and overwhelm a desktop screen. */
+@media (width >= 981px) {
+  :root {
+    --text-hero: clamp(84px, 8.7vw, 150px);
+    --text-turn: clamp(72px, 7.8vw, 135px);
+    --text-say: clamp(64px, 6.6vw, 110px);
+    --text-sit: clamp(60px, 6.2vw, 103px);
+    --text-face: clamp(56px, 5.3vw, 88px);
+    --text-struck: clamp(50px, 5.2vw, 86px);
+    --text-status: clamp(48px, 5.3vw, 84px);
+    --text-receipt: clamp(48px, 4.6vw, 76px);
+    --text-chat: clamp(44px, 4.2vw, 70px);
+    --text-defi: clamp(44px, 4.2vw, 70px);
+    --text-lead: clamp(22px, 1.7vw, 28px);
+  }
+}
+
 /* The display voice: very heavy, very tight. Pair with a `text-*` size. */
 @utility loud {
   font-weight: 850;
@@ -69,11 +87,12 @@
     height: 0.11em;
     border-radius: 0.06em;
     background: var(--color-bone);
-    transform: rotate(-1.6deg);
+    transform: rotate(-1.6deg) scaleX(var(--strike, 1));
+    transform-origin: left;
   }
 
   &:nth-of-type(even)::after {
-    transform: rotate(1.2deg);
+    transform: rotate(1.2deg) scaleX(var(--strike, 1));
   }
 }
 
@@ -85,12 +104,31 @@
   }
 }
 
+/* The hero waits, hidden, for GSAP to bring it in. If the script never arrives
+   it shows itself after 4s; without scripting or motion it is never hidden. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-enter] {
+    visibility: hidden;
+    animation: enter-fallback 1ms 4s forwards;
+  }
+}
+
+@keyframes enter-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
 @layer base {
   body {
     background: var(--color-ink);
     color: var(--color-ink);
     font-size: 19px;
     line-height: 1.45;
+
+    @media (width >= 981px) {
+      font-size: 17px;
+    }
   }
 
   button,

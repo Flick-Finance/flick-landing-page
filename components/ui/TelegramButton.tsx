@@ -8,7 +8,8 @@ export function TelegramButton({ size = "md" }: { size?: "md" | "lg" }) {
       href={TELEGRAM_URL}
       className={cn(
         "inline-flex items-center justify-center gap-3 rounded-full bg-ink font-bold text-bone transition-transform duration-200 hover:scale-104",
-        size === "lg" ? "min-h-19 px-10 text-[23px]" : "min-h-15 px-7 text-[19px]",
+        size === "lg" ? "min-h-19 px-10 text-[23px] wide:min-h-14 wide:px-8 wide:text-lg"
+          : "min-h-15 px-7 text-[19px] wide:min-h-12 wide:text-base",
       )}
     >
       {size === "lg" ? (
