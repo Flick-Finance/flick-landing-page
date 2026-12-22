@@ -14,7 +14,7 @@ export function Receipt() {
         />
       </div>
       <div className="px-5 pt-9 pb-16 wide:px-[5vw] wide:py-10">
-        <h2 data-reveal className="loud text-receipt leading-[.9] max-wide:text-[64px] max-wide:leading-[.92]">
+        <h2 data-letters className="loud text-receipt leading-[.9] max-wide:text-[64px] max-wide:leading-[.92]">
           Every naira, before you flick.
         </h2>
         <p data-reveal className="mt-5 font-[550] wide:max-w-[430px] wide:text-lg">

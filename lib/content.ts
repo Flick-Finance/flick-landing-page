@@ -1,4 +1,15 @@
 import type { StaticImageData } from "next/image";
+import bag from "@/public/landing/3d-bag.webp";
+import basket from "@/public/landing/3d-basket.webp";
+import bell from "@/public/landing/3d-bell.webp";
+import cash from "@/public/landing/3d-cash.webp";
+import hourglass from "@/public/landing/3d-hourglass.webp";
+import landed from "@/public/landing/3d-landed.webp";
+import phone from "@/public/landing/3d-phone.webp";
+import pin from "@/public/landing/3d-pin.webp";
+import plane from "@/public/landing/3d-plane.webp";
+import pot from "@/public/landing/3d-pot.webp";
+import swap from "@/public/landing/3d-swap.webp";
 import bridge from "@/public/landing/bridge.webp";
 import lend from "@/public/landing/lend.webp";
 import pool from "@/public/landing/pool.webp";
@@ -14,9 +25,44 @@ import pool from "@/public/landing/pool.webp";
  */
 export const TELEGRAM_URL: string | null = null;
 
+/* ── Navigation ────────────────────────────────────────────────────────── */
+
+export const navLinks = [
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Tracking", href: "#tracking" },
+  { label: "DeFi", href: "#defi" },
+  { label: "Questions", href: "#questions" },
+];
+
+/* ── What you used to do ───────────────────────────────────────────────── */
+
+export const pains: { title: string; body: string; sheet: StaticImageData }[] = [
+  {
+    title: "No P2P",
+    body: "No selling to a stranger before you can spend.",
+    sheet: swap,
+  },
+  {
+    title: "No waiting for alert",
+    body: "No refreshing your bank app to see if it has entered.",
+    sheet: bell,
+  },
+  {
+    title: "No cashing out",
+    body: "No moving naira around before you go and pay.",
+    sheet: cash,
+  },
+];
+
 /* ── Say it ────────────────────────────────────────────────────────────── */
 
-export const traders = ["Iya Basira", "Chidi Phones", "Mama Tolu", "Adaeze"];
+/** Each with what they sell. */
+export const traders: { name: string; sheet: StaticImageData }[] = [
+  { name: "Iya Basira", sheet: pot },
+  { name: "Chidi Phones", sheet: phone },
+  { name: "Mama Tolu", sheet: basket },
+  { name: "Adaeze", sheet: bag },
+];
 
 /** Naira. */
 export const amounts = [4_500, 24_500, 60_000];
@@ -31,6 +77,7 @@ export type Status = {
   word: string;
   body: string;
   tone: "bone" | "pink" | "positive" | "attention";
+  sheet: StaticImageData;
 };
 
 export const statuses: Status[] = [
@@ -38,21 +85,25 @@ export const statuses: Status[] = [
     word: "Waiting",
     body: "Nothing moves until you say yes with your face or fingerprint.",
     tone: "bone",
+    sheet: hourglass,
   },
   {
     word: "Flying",
     body: "It is on its way. Close the chat, we will message you.",
     tone: "pink",
+    sheet: plane,
   },
   {
     word: "Landed",
     body: "They have the naira. You have a receipt to forward.",
     tone: "positive",
+    sheet: landed,
   },
   {
     word: "Did not go",
     body: "We tell you where your money is before anything else.",
     tone: "attention",
+    sheet: pin,
   },
 ];
 

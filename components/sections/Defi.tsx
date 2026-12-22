@@ -14,15 +14,16 @@ const TONE: Record<DefiProduct["tone"], { card: string; badge: string }> = {
 /** What comes after launch. On a phone the three panels swipe sideways. */
 export function Defi() {
   return (
-    <section className="focus-ink bg-bone">
+    <section id="defi" className="focus-ink bg-bone">
       <div
         role="img"
+        data-band
         aria-label="Dark blue adire pattern"
         className="h-[clamp(130px,16.7vw,260px)] wide:h-[clamp(80px,8vw,130px)] bg-[url(/landing/adire-band.webp)] bg-[length:auto_100%] bg-repeat-x"
       />
 
       <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,4fr)] items-end gap-[clamp(28px,6vw,100px)] px-[5vw] pt-[clamp(64px,8vw,130px)] pb-[clamp(44px,5vw,80px)] wide:pt-[clamp(56px,5vw,84px)] wide:pb-10 max-wide:grid-cols-1">
-        <h2 data-reveal className="loud text-sit leading-[.88]">Don’t let it sit.</h2>
+        <h2 data-letters className="loud text-sit leading-[.88]">Don’t let it sit.</h2>
         <p data-reveal className="text-[21px] wide:text-lg">
           Paying people is only the start. After launch, the crypto you are not
           spending can move and work, in the same chat.

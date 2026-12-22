@@ -1,14 +1,17 @@
 "use client";
 
 import { type ReactNode, useRef } from "react";
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, MOTION_OK, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
+import { frameTransform, SHEET_SIDE } from "./ui/Object3D";
 
 /**
  * Everything that moves on scroll, in one place. Sections stay Server
  * Components and opt in with an attribute:
  *
  * - `data-reveal` rises in; `data-reveal-group` does so child by child.
- * - `data-strikes` draws its strikes, then pops its `data-punch`.
+ * - `data-letters` brings a headline in letter by letter.
+ * - `data-turn` turns a 3D object; `data-stamp` slams the cross onto a card.
+ * - `data-band` slides the adire strip sideways.
  * - `data-drift` eases a photo back inside its frame as you scroll.
  * - `data-coins` swings the closing coins into place.
  *
@@ -39,32 +42,98 @@ export function ScrollMotion({ children }: { children: ReactNode }) {
           rise(group.children, group),
         );
 
-        all("[data-strikes]").forEach((heading) => {
+        all("[data-letters]").forEach((heading) => {
+          const { chars } = SplitText.create(heading, { type: "words,chars" });
+          gsap.from(chars, {
+            yPercent: 70,
+            rotation: 12,
+            opacity: 0,
+            duration: 0.7,
+            ease: "back.out(1.7)",
+            stagger: 0.025,
+            scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+          });
+        });
+
+        all("[data-turn]").forEach((object) => {
+          const sheet = object.querySelector("img");
+          const view = { frame: 0 };
+          gsap.to(view, {
+            frame: SHEET_SIDE ** 2 - 1,
+            ease: "none",
+            onUpdate: () => {
+              if (sheet) {
+                sheet.style.transform = frameTransform(Math.round(view.frame));
+              }
+            },
+            scrollTrigger: {
+              trigger: object,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          });
+          gsap.fromTo(
+            object,
+            { y: -5 },
+            {
+              y: 5,
+              duration: 1.8,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+              scrollTrigger: {
+                trigger: object,
+                toggleActions: "play pause resume pause",
+              },
+            },
+          );
+        });
+
+        all("[data-stamp]").forEach((card, i) => {
+          const cross = card.querySelector("[data-cross]");
           gsap
             .timeline({
-              scrollTrigger: { trigger: heading, start: "top 65%", once: true },
+              scrollTrigger: { trigger: card, start: "top 82%", once: true },
+              // Side by side, the cards take turns.
+              delay: matchMedia("(width >= 701px)").matches ? i * 0.22 : 0,
             })
-            .fromTo(
-              heading.querySelectorAll("s"),
-              { "--strike": 0 },
-              {
-                "--strike": 1,
-                duration: 0.5,
-                ease: "power2.inOut",
-                stagger: 0.28,
-              },
-            )
+            .from(card, {
+              y: 90,
+              opacity: 0,
+              duration: 0.8,
+              ease: "power3.out",
+            })
             .from(
-              heading.querySelectorAll("[data-punch]"),
+              cross,
               {
-                scale: 0.7,
+                scale: 3,
+                rotation: -70,
                 opacity: 0,
-                duration: 0.7,
-                ease: "back.out(2)",
-                transformOrigin: "left center",
+                duration: 0.35,
+                ease: "power3.in",
               },
-              "-=0.1",
+              0.55,
+            )
+            .fromTo(
+              card,
+              { rotation: 2.2 },
+              {
+                rotation: 0,
+                duration: 0.9,
+                ease: "elastic.out(1.1, 0.3)",
+                immediateRender: false,
+              },
+              0.9,
             );
+        });
+
+        all("[data-band]").forEach((band) => {
+          gsap.to(band, {
+            backgroundPositionX: -320,
+            ease: "none",
+            scrollTrigger: { trigger: band, scrub: 0.8 },
+          });
         });
 
         all("[data-drift]").forEach((photo) => {

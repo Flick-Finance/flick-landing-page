@@ -14,7 +14,7 @@ export function TelegramChat() {
         />
       </div>
       <div className="p-7 wide:px-[5vw]">
-        <h2 data-reveal className="loud text-chat leading-[.92]">
+        <h2 data-letters className="loud text-chat leading-[.92]">
           If you can chat, you can pay.
         </h2>
         <p data-reveal className="mt-[22px] max-w-[440px] text-[21px] wide:text-lg">

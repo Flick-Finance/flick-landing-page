@@ -69,7 +69,7 @@ export function WaitlistForm({ size = "md" }: { size?: "md" | "lg" }) {
         {state.status === "joined" && (
           <p
             className={cn(
-              "flex items-center justify-center rounded-full bg-ink px-5 text-lg font-bold text-bone wide:text-base",
+              "flex items-center justify-center rounded-full bg-bone px-5 text-lg font-bold text-ink wide:text-base",
               height,
             )}
           >

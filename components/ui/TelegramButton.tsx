@@ -5,9 +5,16 @@ import { TELEGRAM_URL } from "@/lib/content";
  * The page's one call to action. `lg` is the closing one, with the plane.
  * Until the bot has a link it is a plain "Coming soon" label, not a button.
  */
-export function TelegramButton({ size = "md" }: { size?: "md" | "lg" }) {
+export function TelegramButton({
+  size = "md",
+  tone = "ink",
+}: {
+  size?: "md" | "lg";
+  tone?: "ink" | "pink";
+}) {
   const className = cn(
-    "inline-flex items-center justify-center gap-3 rounded-full bg-ink font-bold text-bone",
+    "inline-flex items-center justify-center gap-3 rounded-full font-bold",
+    tone === "ink" ? "bg-ink text-bone" : "bg-pink text-ink",
     size === "lg"
       ? "min-h-19 px-6 text-lg wide:min-h-14 wide:px-8"
       : "min-h-15 px-5 text-[19px] wide:min-h-12 wide:text-base",
