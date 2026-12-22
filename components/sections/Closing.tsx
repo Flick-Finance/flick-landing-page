@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { WAITLIST_OPEN } from "@/lib/waitlist";
 import nineCoins from "@/public/landing/nine-coins.webp";
 import { TelegramButton } from "../ui/TelegramButton";
+import { WaitlistForm } from "../ui/WaitlistForm";
 
 export function Closing() {
   return (
@@ -16,7 +18,17 @@ export function Closing() {
       />
       <div className="relative mt-[clamp(-300px,-15vw,-40px)] wide:mt-[-9vw] flex flex-wrap items-end justify-between gap-8 px-[5vw] pb-[clamp(48px,5vw,80px)]">
         <h2 data-reveal className="loud text-turn whitespace-nowrap">Your turn.</h2>
-        <TelegramButton size="lg" />
+        {WAITLIST_OPEN ? (
+          <div className="w-full max-w-[400px]">
+            <p className="mb-4 text-lg leading-[1.35] font-[550] wide:text-base">
+              Coming soon on Telegram. Leave your email and we will write when it
+              opens.
+            </p>
+            <WaitlistForm size="lg" />
+          </div>
+        ) : (
+          <TelegramButton size="lg" />
+        )}
       </div>
     </section>
   );
