@@ -8,8 +8,11 @@ import pool from "@/public/landing/pool.webp";
  * section that sets them, because their line breaks are part of the design.
  */
 
-/** TODO before launch: point this at the real bot, e.g. https://t.me/<bot>. */
-export const TELEGRAM_URL = "https://t.me/";
+/**
+ * TODO before launch: set this to the bot, e.g. "https://t.me/<bot>". While it
+ * is null the buttons read "Coming soon on Telegram" and are not links.
+ */
+export const TELEGRAM_URL: string | null = null;
 
 /* ── Say it ────────────────────────────────────────────────────────────── */
 
