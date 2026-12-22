@@ -1,41 +1,29 @@
-import { CustomCursor } from "@/components/effects/CustomCursor";
-import { Bento } from "@/components/sections/Bento";
 import { Closing } from "@/components/sections/Closing";
-import { Corridors } from "@/components/sections/Corridors";
-import { DeclinedMoment } from "@/components/sections/DeclinedMoment";
-import { Faq } from "@/components/sections/Faq";
-import { Fees } from "@/components/sections/Fees";
-import { FundingRoutes } from "@/components/sections/FundingRoutes";
+import { Defi } from "@/components/sections/Defi";
 import { Hero } from "@/components/sections/Hero";
-import { KineticVerbs } from "@/components/sections/KineticVerbs";
-import { Merchants } from "@/components/sections/Merchants";
-import { Pillars } from "@/components/sections/Pillars";
+import { Problem } from "@/components/sections/Problem";
+import { Receipt } from "@/components/sections/Receipt";
+import { Safety } from "@/components/sections/Safety";
+import { SayIt } from "@/components/sections/SayIt";
 import { SiteFooter } from "@/components/sections/SiteFooter";
-import { SiteHeader } from "@/components/sections/SiteHeader";
-import { Trust } from "@/components/sections/Trust";
+import { Statuses } from "@/components/sections/Statuses";
+import { TelegramChat } from "@/components/sections/TelegramChat";
 
 export default function LandingPage() {
   return (
-    <>
-      <CustomCursor />
-      <SiteHeader />
-
-      <main id="top">
+    <div id="top" className="overflow-x-clip">
+      <main>
         <Hero />
-        <KineticVerbs />
-        <Pillars />
-        <DeclinedMoment />
-        <Bento />
-        <FundingRoutes />
-        <Merchants />
-        <Corridors />
-        <Fees />
-        <Trust />
-        <Faq />
+        <Problem />
+        <SayIt />
+        <TelegramChat />
+        <Statuses />
+        <Receipt />
+        <Defi />
+        <Safety />
         <Closing />
       </main>
-
       <SiteFooter />
-    </>
+    </div>
   );
 }
