@@ -72,6 +72,11 @@ All motion is [GSAP](https://gsap.com), set up once in `lib/gsap.ts`.
   the pointer, and scrolling grows it until its pink fills the screen. The
   scroll length lives in `.hero-track` in `app/globals.css`.
 - `SayIt` loops a payment: a coin leaves the stack as $ and lands as ₦.
+- `YourTurn` is the closing coin. Pressing it throws $ and ₦ coins with GSAP's
+  Physics2DPlugin.
+- `CookieNote` is a notice for the site's only cookie (`flicks-note`, one year),
+  which remembers the note was closed. Before adding analytics or ads, turn it
+  into a real yes/no choice.
 - `NavBar` hides on the way down, returns on the way up and marks the section
   on screen. On phones its menu opens as a circle.
 - `Object3D` shows a turning 3D object: a sheet of 16 views (`3d-*.webp`,

@@ -1,3 +1,4 @@
+import { CookieNote } from "@/components/CookieNote";
 import { NavBar, type NavAction } from "@/components/NavBar";
 import { ScrollMotion } from "@/components/ScrollMotion";
 import { Closing } from "@/components/sections/Closing";
@@ -38,6 +39,7 @@ export default function LandingPage() {
         </main>
         <SiteFooter />
       </ScrollMotion>
+      <CookieNote />
     </>
   );
 }

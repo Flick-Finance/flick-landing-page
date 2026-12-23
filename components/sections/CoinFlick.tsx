@@ -3,11 +3,8 @@
 import Image from "next/image";
 import { type ReactNode, useRef } from "react";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
-import coin from "@/public/landing/coin.webp";
 import cloth from "@/public/landing/hero-cloth.webp";
-
-/** Slices stacked between the two faces, so the coin has an edge mid-spin. */
-const EDGE = Array.from({ length: 11 }, (_, i) => (i - 5) / 200);
+import { CoinBody } from "../ui/CoinBody";
 
 /**
  * The first screen. A coin drops on adire cloth and shakes the headline; press
@@ -266,26 +263,7 @@ export function CoinFlick({ children }: { children: ReactNode }) {
               <div data-tilt className="absolute inset-0 transform-3d">
                 <div data-fly data-enter className="absolute inset-0 transform-3d">
                   <div data-spin className="absolute inset-0 transform-3d">
-                    {EDGE.map((depth) => (
-                      <span
-                        key={depth}
-                        className="absolute inset-[.4%] rounded-full bg-[linear-gradient(#7d2c50,#c9487f_60%,#ff9cc4)]"
-                        style={{
-                          transform: `translateZ(calc(var(--coin) * ${depth}))`,
-                        }}
-                      />
-                    ))}
-                    <Image
-                      src={coin}
-                      alt=""
-                      preload
-                      className="absolute inset-0 size-full [transform:translateZ(calc(var(--coin)*.028))] backface-hidden"
-                    />
-                    <Image
-                      src={coin}
-                      alt=""
-                      className="absolute inset-0 size-full [transform:rotateX(180deg)_translateZ(calc(var(--coin)*.028))] backface-hidden"
-                    />
+                    <CoinBody preload />
                   </div>
                 </div>
               </div>

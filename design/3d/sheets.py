@@ -12,3 +12,6 @@ for n in 'swap bell cash hourglass plane landed pin pot phone basket bag flip'.s
     p=f'{dst}/3d-{n}.webp'; o.save(p,quality=80,alpha_quality=85,method=6); print(n,os.path.getsize(p)//1024,'KB')
 f=Image.open(f'{out}/cross-07.png').convert('RGBA'); f=f.crop(f.getbbox()); f.save(f'{dst}/3d-cross.webp',quality=88); print('cross',f.size,os.path.getsize(f'{dst}/3d-cross.webp')//1024,'KB')
 f=Image.open(f'{out}/flat-00.png').convert('RGBA'); f=f.crop(f.getbbox()); f.save(f'{dst}/3d-flat.webp',quality=88)
+o=Image.new('RGBA',(1280,320))
+for i in range(4): o.paste(Image.open(f'{out}/cookie-0{i}.png').convert('RGBA'),(i*320,0))
+o.save(f'{dst}/3d-cookie.webp',quality=82,method=6)

@@ -16,7 +16,7 @@ export function TelegramButton({
     "inline-flex items-center justify-center gap-3 rounded-full font-bold",
     tone === "ink" ? "bg-ink text-bone" : "bg-pink text-ink",
     size === "lg"
-      ? "min-h-19 px-6 text-lg wide:min-h-14 wide:px-8"
+      ? "min-h-19 px-6 text-lg whitespace-nowrap max-[359px]:gap-2 max-[359px]:px-4 max-[359px]:text-base wide:min-h-14 wide:px-8"
       : "min-h-15 px-5 text-[19px] wide:min-h-12 wide:text-base",
   );
 

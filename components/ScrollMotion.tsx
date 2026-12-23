@@ -13,7 +13,7 @@ import { frameTransform, SHEET_SIDE } from "./ui/Object3D";
  * - `data-turn` turns a 3D object; `data-stamp` slams the cross onto a card.
  * - `data-band` slides the adire strip sideways.
  * - `data-drift` eases a photo back inside its frame as you scroll.
- * - `data-coins` swings the closing coins into place.
+ * - `data-footer` slides out from under the page and builds the wordmark.
  *
  * Content is faded with opacity, never hidden, so the keyboard still reaches
  * it before it has been scrolled into view.
@@ -153,19 +153,41 @@ export function ScrollMotion({ children }: { children: ReactNode }) {
           );
         });
 
-        all("[data-coins]").forEach((coins) => {
-          gsap.from(coins, {
-            y: 120,
-            rotation: -10,
-            transformOrigin: "right bottom",
+        all("[data-footer]").forEach((footer) => {
+          // Slides out from under the section above it.
+          gsap.from("[data-footer-body]", {
+            yPercent: -45,
             ease: "none",
             scrollTrigger: {
-              trigger: coins.parentElement,
+              trigger: footer,
               start: "top bottom",
               end: "bottom bottom",
-              scrub: 1,
+              scrub: true,
             },
           });
+
+          gsap
+            .timeline({
+              scrollTrigger: { trigger: footer, start: "top 45%", once: true },
+            })
+            .from("[data-rise-letter]", {
+              yPercent: 60,
+              opacity: 0,
+              duration: 0.9,
+              ease: "back.out(1.5)",
+              stagger: 0.06,
+            })
+            .from(
+              "[data-drop-dot]",
+              {
+                yPercent: -420,
+                opacity: 0,
+                duration: 1,
+                ease: "bounce.out",
+                stagger: 0.18,
+              },
+              0.45,
+            );
         });
 
         // Opening a question pushes the page down, so measure again.
