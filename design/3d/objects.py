@@ -6,7 +6,7 @@ A=sys.argv[1:]; names=A[0].split(','); size=int(A[1]); frames=int(A[2]); samples
 D=math.radians
 def lin(h):
     c=[int(h[i:i+2],16)/255 for i in (0,2,4)]; return [((x+.055)/1.055)**2.4 if x>.04 else x/12.92 for x in c]+[1]
-HEX=dict(pink='ff5c9a',bone='f4f1ea',ink='101a22',green='3fe0ae',orange='ff9a5c',indigo='2338a8')
+HEX=dict(pink='ff5c9a',bone='f4f1ea',ink='101a22',green='3fe0ae',orange='ff9a5c',indigo='2338a8',dough='e2a566')
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     global M,ROOT; M={}
@@ -159,6 +159,21 @@ def flip():
     text('$',2.1,.05,'ink',(0,-.27,0),g); b=group((0,.31,0),(D(180),0,0)); b.parent=g; text('₦',2.1,.05,'ink',(0,0,0),b)
 def flat():
     g=group((0,0,0),(D(-58),0,0)); shape([arc(0,0,1.45,0,358,140)],.36,.06,'pink',parent=g); shape([arc(0,0,1.45,0,358,140),arc(0,0,1.22,0,358,140)],.05,.02,'pink',(0,-.24,0),parent=g); text('$',2.1,.05,'ink',(0,-.26,0),g)
+def cookie():
+    import random; random.seed(7)
+    BITES=[[],[(1.05,.95,.62)],[(1.05,.95,.62),(1.3,-.1,.6),(.35,1.25,.5)],[(1.05,.95,.75),(1.3,-.1,.8),(.3,1.2,.8),(.75,-1.1,.72),(.5,.35,.6)]][FRAME]
+    R=1.3
+    def edge(a):
+        r=R*(1+.012*math.sin(5*a)+.01*math.sin(9*a+1))
+        for x,y,b in BITES:
+            x,y,b=x,y,b; d=x*math.cos(a)+y*math.sin(a); h=b*b-(x*x+y*y-d*d)
+            if h>0 and d>0: r=min(r,max(.12,d-math.sqrt(h)))
+        return r
+    shape([[(edge(2*math.pi*k/360)*math.cos(2*math.pi*k/360),edge(2*math.pi*k/360)*math.sin(2*math.pi*k/360)) for k in range(360)]],.34,.1,'dough')
+    for i in range(17):
+        a=i*2.4; r=.27*math.sqrt(i+.4); r2=r+.16; q,w=random.random(),random.random()
+        if r2>edge(a) or r2>edge(a+.12) or r2>edge(a-.12) or r>1.08: continue
+        b=ball(.13+.05*q,'ink' if i%4 else 'pink',(r*math.cos(a),-.2,r*math.sin(a))); b.scale=(1,.55,.85); b.rotation_euler=(0,w*3,0)
 def scene():
     s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=samples; s.cycles.use_denoising=True; s.cycles.max_bounces=8; s.cycles.transparent_max_bounces=8
     s.render.resolution_x=s.render.resolution_y=size; s.render.film_transparent=True; s.cycles.film_transparent_glass=True; s.view_settings.view_transform='Standard'
@@ -169,7 +184,7 @@ def scene():
     area((-3.5,-5,5),430,2.6); area((5,-3,1.5),150,2,(1,.8,.9)); area((2,4,4),380,2.5,(1,.85,.93)); area((0,-4,-4),60,3)
     c=bpy.data.cameras.new('c'); c.lens=85; o=bpy.data.objects.new('c',c); bpy.context.collection.objects.link(o); o.location=(0,-8.6,1.3); o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler(); s.camera=o; return s
 for n in names:
-    reset(); globals()[n](); s=scene()
     for f in range(frames):
+        if f==0 or n=='cookie': FRAME=f; reset(); globals()[n](); s=scene()
         t=0 if frames==1 else f/(frames-1)*2-1
-        ROOT.rotation_euler=(D(360*f/frames),0,0) if n=='flip' else (0,0,0) if n=='flat' else (D(4*t),0,D(-14 if frames==1 else 40*t)); s.render.filepath=f'{out}/{n}-{f:02d}.png'; bpy.ops.render.render(write_still=True)
+        ROOT.rotation_euler=(D(360*f/frames),0,0) if n=='flip' else (0,0,0) if n=='flat' else (D(-6),0,D(-16)) if n=='cookie' else (D(4*t),0,D(-14 if frames==1 else 40*t)); s.render.filepath=f'{out}/{n}-{f:02d}.png'; bpy.ops.render.render(write_still=True)
