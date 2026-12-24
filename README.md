@@ -97,4 +97,8 @@ it and `lib/waitlist.ts` saves it in Upstash Redis, in a sorted set called
 
 To turn it on, add **Upstash for Redis** to the Vercel project from the
 Marketplace, then redeploy. That sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+If you give the variables a custom prefix, rename them back to these.
 Without them the page says "Coming soon on Telegram" and shows no form.
+
+To read the list, open the database's CLI in Upstash and run
+`ZRANGE waitlist 0 -1 WITHSCORES`. `ZCARD waitlist` counts it.

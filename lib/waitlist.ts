@@ -1,9 +1,10 @@
 import "server-only";
 import { TELEGRAM_URL } from "./content";
 
-/** Set by the Upstash for Redis integration on Vercel. */
-const url = process.env.KV_REST_API_URL;
-const token = process.env.KV_REST_API_TOKEN;
+/** Set by Upstash for Redis: the first name from Vercel, the second its own. */
+const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
+const token =
+  process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 
 /**
  * The form shows until the bot has a link. Without a store the page says
